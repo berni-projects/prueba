@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DROWNED</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Wet+Paint&family=VT323&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<div id="osd" class="hidden">
+  <div class="tl"><span id="osd-play">PLAY &#9654;</span><br><span id="osd-zone"></span></div>
+  <div class="tr">SP<br><span id="osd-tapes">CINTAS</span></div>
+  <div class="bl"><span id="osd-clock">00:00:00</span><br>24 DIC 1996</div>
+  <div class="br"><div id="air" class="hidden">AIRE <span class="bar"><i id="air-fill"></i></span></div></div>
+  <div id="cross"></div>
+  <div id="prompt"></div>
+  <div id="sub"></div>
+  <canvas id="map" class="hidden" width="624" height="520"></canvas>
+</div>
+
+<div id="fade"></div>
+
+<div id="saved">&#9679; PARTIDA GUARDADA</div>
+
+<div id="menu" class="title">
+  <div class="rec">&#9654; PLAY<br><span>SP &nbsp;24 DIC 1996</span></div>
+  <div class="col">
+    <p class="kicker">CINTA RECUPERADA N.&ordm; 14</p>
+    <h1><span class="dry">DROWNED</span><span class="wet" aria-hidden="true">DROWNED</span></h1>
+    <!-- la mitad sumergida del título ondula como vista a través del agua -->
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="ripple" x="-10%" y="-20%" width="120%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.09" numOctaves="2" result="n">
+        <animate attributeName="baseFrequency" dur="7s" values="0.012 0.09;0.018 0.13;0.012 0.09" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+    </filter></svg>
+    <p class="tag">Complejo acu&aacute;tico sin direcci&oacute;n</p>
+    <p id="status">CARGANDO&hellip;</p>
+    <nav id="items">
+      <button id="start" disabled>Cargando&hellip;</button>
+      <button data-act="new" class="hidden">Nueva partida</button>
+      <button data-act="save" class="hidden">Guardar partida</button>
+      <button data-act="load" class="hidden">Cargar partida</button>
+      <button data-act="options">Opciones</button>
+      <button data-act="controls">Controles</button>
+      <button data-act="quit" class="hidden">Men&uacute; principal</button>
+    </nav>
+  </div>
+
+  <aside id="panel" class="hidden">
+    <header><h2 id="panel-title"></h2><button id="panel-close" aria-label="Cerrar">&#10005;</button></header>
+    <section data-p="slots">
+      <div id="slots"></div>
+      <p id="slot-note"></p>
+    </section>
+    <section data-p="options">
+      <label>Calidad gr&aacute;fica <select id="opt-quality">
+        <option value="low">Baja</option><option value="med">Media</option><option value="high" selected>Alta</option>
+      </select></label>
+      <label>Volumen <input id="opt-vol" type="range" min="0" max="1" step="0.05" value="0.8"></label>
+      <label>Sensibilidad del rat&oacute;n <input id="opt-sens" type="range" min="0.3" max="2.5" step="0.1" value="1"></label>
+      <button id="opt-full">Pantalla completa</button>
+    </section>
+    <section data-p="controls">
+      <dl>
+        <dt>W A S D</dt><dd>Moverse</dd>
+        <dt>Rat&oacute;n</dt><dd>Mirar</dd>
+        <dt>Shift</dt><dd>Correr / brazada fuerte</dd>
+        <dt>Espacio</dt><dd>Saltar / subir</dd>
+        <dt>C</dt><dd>Agacharse / bucear</dd>
+        <dt>E</dt><dd>Recoger / usar</dd>
+        <dt>F</dt><dd>Linterna</dd>
+        <dt>M</dt><dd>Plano</dd>
+        <dt>Esc</dt><dd>Pausa</dd>
+      </dl>
+      <p>La partida se guarda sola cada poco, al recoger una cinta y al pausar, salvo cuando algo te acecha demasiado cerca.</p>
+    </section>
+  </aside>
+
+  <p class="warn">Contiene destellos, est&aacute;tica y sobresaltos &middot; Usa auriculares</p>
+</div>
+
+<script src="js/textures.js"></script>
+<script src="js/world.js"></script>
+<script src="js/zones.js"></script>
+<script src="js/zones2.js"></script>
+<script src="js/zones3.js"></script>
+<script src="js/reception.js"></script>
+<script src="js/power.js"></script>
+<script src="js/parkour.js"></script>
+<script src="js/humans.js"></script>
+<script src="js/entities.js"></script>
+<script src="js/sign-image.js"></script>
+<script src="js/signs.js"></script>
+<script src="js/drowned.js"></script>
+<script src="js/ragdoll.js"></script>
+<script src="js/children.js"></script>
+<script src="js/water.js"></script>
+<script src="js/arms.js"></script>
+<script src="js/render.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/player.js"></script>
+<script src="js/horror.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/hunt.js"></script>
+<script src="js/bot.js"></script>
+<script src="js/save.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/main.js"></script>
+<script type="module">
+  try {
+    const THREE = await import('three');
+    const BGU = await import('three/addons/utils/BufferGeometryUtils.js');
+    const { UnrealBloomPass } = await import('three/addons/postprocessing/UnrealBloomPass.js');
+    window.THREE = THREE;
+    window.ADDONS = { mergeGeometries: BGU.mergeGeometries, UnrealBloomPass };
+    const img = GAME.signImage;
+    if (!img.complete) await new Promise((ok, fail) => { img.onload = ok; img.onerror = fail; });
+    GAME.start();
+  } catch (e) {
+    console.error(e);
+    document.getElementById('status').textContent = 'ERROR: ' + e.message + ' (se necesita internet para cargar Three.js)';
+  }
+</script>
+</body>
+</html>
